@@ -1,6 +1,6 @@
 {
- "asof": "2026-11-19 05:33",
- "content": "c48b794fb65c85e6",
+ "asof": "2026-11-23 06:07",
+ "content": "597b13c844b63ae2",
  "past": [
   {
    "season": "S19",
@@ -29803,7 +29803,8 @@
   "S39": "boss/S39.webp?v=c2fb3b7b",
   "S40": "boss/S40.webp?v=063d9151",
   "S41": "boss/S41.webp?v=66f86080",
-  "S42": "boss/S42.webp?v=ac4f6577"
+  "S42": "boss/S42.webp?v=ac4f6577",
+  "S43": "boss/S43.webp?v=c9babac8"
  },
  "boss_info": {
   "S4": {
@@ -30071,6 +30072,10 @@
    ]
   },
   "S43": {
+   "weak": [
+    "fire",
+    "작열"
+   ],
    "tags": [
     [
      "모의전 선개방",
