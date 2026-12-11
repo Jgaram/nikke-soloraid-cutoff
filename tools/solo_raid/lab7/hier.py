@@ -61,9 +61,9 @@ def fit_window(theta_hat, V, mu_loc, mu_scale, tau_scale, seed=0, chains=4, warm
     theta_hat = np.asarray(theta_hat, float)
     V = np.asarray(V, float)
     J, D = theta_hat.shape
-    if J > JPAD:
-        raise ValueError(f"J={J} > {JPAD}")
-    JP = next(b for b in (4, 8, 12, 16, JPAD) if b >= J)   # 채움 칸: 시즌 수에 맞는 작은 칸 (24로 늘 채우면 작은 창이 6배 느리다; 컴파일은 칸마다 한 번)
+    # 채움 칸: 시즌 수에 맞는 작은 칸 (24로 늘 채우면 작은 창이 6배 느리다; 컴파일은 칸마다 한 번).
+    # 24를 넘으면 8 단위로 늘린다 — 전에는 오류였다 (S43까지 25시즌 "all" 창에서 S44 고정이 멈춤, 2026-12-11). J ≤ 24는 전과 같은 칸.
+    JP = next((b for b in (4, 8, 12, 16, JPAD) if b >= J), -(-J // 8) * 8)
     th = np.zeros((JP, D))
     VV = np.tile(np.eye(D), (JP, 1, 1))
     mk = np.zeros(JP)

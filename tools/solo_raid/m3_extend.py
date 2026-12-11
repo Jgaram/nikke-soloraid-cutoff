@@ -40,6 +40,16 @@ def pre_import(add=(), drop=()):
     for s in add:
         if s not in WT.SEASONS:
             WT.SEASONS.append(s)
+    # 시즌 정보 표(wp10_diag.SEAS — c0_H가 읽는다)도 늘린다. wp10_diag는 S19~S42의 season.json만 읽어 S43에서 KeyError가 났다 (2026-11-23 S43 6b 실패, 고침 2026-12-11).
+    import json
+    import wp10_diag as WD
+    for s in add:
+        if s not in WD.SEAS:
+            f = os.path.join(WD.R, s, "state", "season.json")
+            if not os.path.exists(f):
+                raise RuntimeError(f"m3_extend: {s}의 season.json이 없다 ({f})")
+            with open(f, encoding="utf-8") as fh:
+                WD.SEAS[s] = json.load(fh)
     nums = [int(x[1:]) for x in WT.SEASONS]
     assert nums == sorted(nums) and len(set(nums)) == len(nums), f"시즌 목록이 오름차순이 아니다: {WT.SEASONS}"
 
